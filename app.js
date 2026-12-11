@@ -5,6 +5,8 @@
   let state = {items:[], i:0, correct:0, wrong:[], filter:null};
 
   const LET=['أ','ب','ج','د','هـ'];
+  const AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/[0-9]/g,c=>AR[+c]); }
   function warn(q){
     return /مصحَّح/.test(q.src||'') || /مطبوع فيه اختياران|تعديل على الطبعة|مفتاح الكتاب اختار/.test(q.explain||'');
   }
@@ -40,11 +42,11 @@
     const warnN = QS.filter(warn).length;
     app.innerHTML = `
       <div class="card center">
-        <div class="badge">${QS.length} سؤال اختيار من متعدد · ${ES.length} مقالي</div>
+        <div class="badge">${ar(QS.length)} سؤال اختيار من متعدد · ${ar(ES.length)} مقالي</div>
         <div style="height:14px"></div>
         <button class="primary" id="goLessons">قايمة الدروس</button>
         <div style="height:10px"></div>
-        <button class="primary ghost" id="goEssay" style="width:100%">الأسئلة المقالية (${ES.length})</button>
+        <button class="primary ghost" id="goEssay" style="width:100%">الأسئلة المقالية (${ar(ES.length)})</button>
       </div>
       <div class="card">
         <label>الوحدة</label>
@@ -57,7 +59,7 @@
       </div>
       <div class="card" style="font-size:13px;color:#6b7280">
         كل سؤال مكتوب عليه مصدره ورقم صفحته في كتاب الامتحان ومفتاحه.
-        ${warnN?`<br><span class="warnchip">⚠️ ${warnN}</span> أسئلة فيها خلاف مع الطبعة موضّح في شرحها.`:''}
+        ${warnN?`<br><span class="warnchip">⚠️ ${ar(warnN)}</span> أسئلة فيها خلاف مع الطبعة موضّح في شرحها.`:''}
       </div>`;
     app.querySelector('#start').onclick=()=>{
       const u=app.querySelector('#unit').value, n=parseInt(app.querySelector('#count').value,10);
@@ -75,7 +77,7 @@
         <h3 style="margin:0 0 10px;font-size:17px">قايمة الدروس</h3>
         ${Object.entries(groups).map(([big,items])=>`
           <div class="ugrp">${big}</div>
-          ${items.map(it=>`<button class="lrow" data-u="${it.unit}"><span>${it.name}</span><span class="lnum">${it.n}</span></button>`).join('')}
+          ${items.map(it=>`<button class="lrow" data-u="${it.unit}"><span>${it.name}</span><span class="lnum">${ar(it.n)}</span></button>`).join('')}
         `).join('')}
         <div style="height:8px"></div>
         <button class="ghost" id="back" style="width:100%">رجوع</button>
@@ -91,7 +93,7 @@
     app.innerHTML = `
       <div class="card">
         <h3 style="margin:0 0 4px;font-size:17px">الأسئلة المقالية</h3>
-        <div style="font-size:13px;color:#6b7280;margin-bottom:12px">${ES.length} أسئلة بإجابات مفتاح الكتاب. اضغط «اعرض الإجابة» بعد ما تحل.</div>
+        <div style="font-size:13px;color:#6b7280;margin-bottom:12px">${ar(ES.length)} أسئلة بإجابات مفتاح الكتاب. اضغط «اعرض الإجابة» بعد ما تحل.</div>
         ${ES.map((e,i)=>`
           <div class="ecard">
             <div class="emeta">${e.source||''}</div>
@@ -122,7 +124,7 @@
     app.innerHTML=`
       <div class="progress"><i style="width:${pct}%"></i></div>
       <div class="card">
-        <div class="qmeta"><span>سؤال ${state.i+1} من ${state.items.length}</span><span>${splitUnit(q.unit).name}</span></div>
+        <div class="qmeta"><span>سؤال ${ar(state.i+1)} من ${ar(state.items.length)}</span><span>${splitUnit(q.unit).name}</span></div>
         ${warn(q)?`<div class="warnchip" style="margin-bottom:8px">⚠️ تنبيه: في خلاف مع الطبعة موضّح في الشرح</div>`:''}
         <p class="qtext">${markUL(q.q,q.underline)}</p>
         ${q.underline&&q.underline.length?`<div class="ulnote">الكلمات التي تحتها خط: ${q.underline.join(' — ')}</div>`:''}
@@ -149,13 +151,13 @@
     const grade = pct>=90?'ممتاز':pct>=75?'جيد جدًا':pct>=60?'جيد':'محتاج مراجعة';
     app.innerHTML=`
       <div class="card center">
-        <div class="big">${state.correct}/${total}</div>
+        <div class="big">${ar(state.correct)}/${ar(total)}</div>
         <div style="font-size:18px;margin:6px 0">${grade}</div>
-        <div style="color:#6b7280;font-size:14px">${pct}% إجابات صحيحة</div>
+        <div style="color:#6b7280;font-size:14px">${ar(pct)}٪ إجابات صحيحة</div>
         <div style="height:14px"></div>
         <button class="primary" id="again">جولة جديدة</button>
       </div>
-      ${state.wrong.length?`<div class="card"><h3 style="margin-top:0;font-size:16px">أخطائي (${state.wrong.length})</h3>
+      ${state.wrong.length?`<div class="card"><h3 style="margin-top:0;font-size:16px">أخطائي (${ar(state.wrong.length)})</h3>
       <ul class="review">${state.wrong.map(q=>`<li>${warn(q)?'⚠️ ':''}<b>${markUL(q.q,q.underline)}</b><br>الصح: ${q.options[q.answer]}<br><span style="color:#6b7280">${q.source}</span></li>`).join('')}</ul></div>`:''}`;
     app.querySelector('#again').onclick=home;
   }
