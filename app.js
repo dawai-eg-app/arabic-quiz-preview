@@ -93,14 +93,14 @@
     app.innerHTML = `
       <div class="card">
         <h3 style="margin:0 0 4px;font-size:17px">الأسئلة المقالية</h3>
-        <div style="font-size:13px;color:#6b7280;margin-bottom:12px">${ar(ES.length)} أسئلة بإجابات مفتاح الكتاب. اضغط «اعرض الإجابة» بعد ما تحل.</div>
+        <div style="font-size:13px;color:#6b7280;margin-bottom:12px">${ar(ES.length)} أسئلة بإجابات نموذجية موضّح مصدرها. اضغط «اعرض الإجابة» بعد ما تحل.</div>
         ${ES.map((e,i)=>`
           <div class="ecard">
             <div class="emeta">${e.source||''}</div>
             <div class="eq">${markUL(e.q,e.underline)}</div>
             ${e.underline&&e.underline.length?`<div class="ulnote">الكلمات التي تحتها خط: ${e.underline.join(' — ')}</div>`:''}
             <button class="ghost ansbtn" data-i="${i}">اعرض الإجابة</button>
-            <div class="eans" id="ea${i}" style="display:none"><b>إجابة المفتاح:</b><br>${(e.answer||'').replace(/\n/g,'<br>')}</div>
+            <div class="eans" id="ea${i}" style="display:none"><b>${e.src==='مفتاح الكتاب'?'إجابة المفتاح':'إجابة نموذجية (حلّنا)'}:</b><br>${(e.answer||'').replace(/\n/g,'<br>')}</div>
           </div>`).join('')}
         <button class="ghost" id="back" style="width:100%">رجوع</button>
       </div>`;
