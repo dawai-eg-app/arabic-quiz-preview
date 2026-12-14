@@ -145,6 +145,7 @@
       <div class="card">
         <div class="qmeta"><span>سؤال ${ar(state.i+1)} من ${ar(state.items.length)}</span><span>${splitUnit(q.unit).name}</span></div>
         ${warn(q)?`<div class="warnchip" style="margin-bottom:8px">⚠️ تنبيه: في خلاف مع الطبعة موضّح في الشرح</div>`:''}
+        ${q.flag?`<div class="warnchip" style="margin-bottom:8px">🔀 ${q.flag}: الخيارات فيها أكثر من إجابة سليمة نحوًا، والشرح يوضح المقصود</div>`:''}
         <p class="qtext">${markUL(q.q,q.underline,q.underlineOccurrence)}</p>
         ${q.underline&&q.underline.length?`<div class="ulnote">الكلمات التي تحتها خط: ${q.underline.join(' — ')}</div>`:''}
         <div id="opts">${q.options.map((o,i)=>`<button class="opt" data-i="${i}">${LET[i]}) ${markUL(o,q.optionUnderline?.[i]?[q.optionUnderline[i]]:[])}</button>`).join('')}</div>
